@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+        <h1 class="text-4xl font-black mb-2">Nuestras <span class="text-gold">Clases</span></h1>
+        <p class="text-gray-400">Inscribete a la clase que mas te guste</p>
+    </div>
+
+    <!-- Filtro por dia -->
+    <div class="flex flex-wrap gap-3 justify-center mb-10" data-aos="fade-up">
+        <button onclick="filtrar('todos')"
+            class="px-4 py-2 rounded-full text-sm font-bold btn-gold" id="btn-todos">
+            Todos
+        </button>
+        {% for dia in ['Lunes','Martes','Miercoles','Jueves','Viernes','Sabado'] %}
+        <button onclick="filtrar('{{ dia }}')"
+            class="px-4 py-2 rounded-full text-sm font-bold card-dark" id="btn-{{ dia }}">
+            {{ dia }}
+        </button>
+        {% endfor %}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="grid-clases">
+        {% for c in clases %}
+        <div class="card-dark rounded-2xl overflow-hidden clase-card"
+             data-dia="{{ c[8] or '' }}" data-aos="fade-up">
+
+            <!-- Foto del entrenador -->
+            <div class="h-40 overflow-hidden relative">
+                {% if c[10] %}
+                <img src="/static/images/perfiles/{{ c[10] }}"
+                     class="w-full h-full object-cover object-top">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center"
+                     style="background:linear-gradient(135deg,#1a1f6e,#0a0a0a);">
+                    <i class="fas fa-dumbbell text-4xl text-gold opacity-30"></i>
+                </div>
+                {% endif %}
+                <!-- Dia encima -->
+                {% if c[8] %}
+                <div class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black"
+                     style="background:#c9a84c; color:#0a0a0a;">
+                    {{ c[8] }}
+                </div>
+                {% endif %}
+                <!-- Precio -->
+                {% if c[7] and c[7] > 0 %}
+                <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-black"
+                     style="background:rgba(0,0,0,0.8); color:#c9a84c;">
+                    ${{ "{:,.0f}".format(c[7]) }}
+                </div>
+                {% else %}
+                <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-black"
+                     style="background:rgba(0,0,0,0.8); color:#4ade80;">
+                    GRATIS
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="p-5">
+                <h3 class="text-xl font-black mb-1">{{ c[1] }}</h3>
+                <p class="text-gold text-sm font-bold mb-3">
+                    <i class="fas fa-user mr-1"></i>{{ c[2] }}
+                    {% if c[11] %} — {{ c[11] }}{% endif %}
+                </p>
+
+                {% if c[6] %}
+                <p class="text-gray-400 text-sm mb-3">{{ c[6] }}</p>
+                {% endif %}
+
+                <div class="space-y-1 text-sm text-gray-400 mb-4">
+                    <p><i class="fas fa-clock mr-2 text-gold"></i>{{ c[9] or c[3] }}</p>
+                    <p><i class="fas fa-users mr-2 text-gold"></i>Capacidad: {{ c[4] }} personas</p>
+                </div>
+
+                <!-- Boton inscribirse -->
+                {% if session.get("usuario_id") and session.get("rol") != "admin" %}
+                    {% if c[0] in inscritas %}
+                    <form method="POST" action="/cliente/cancelar-clase/{{ c[0] }}">
+                        <button type="submit"
+                            class="w-full py-2 rounded-lg font-bold text-sm"
+                            style="background:rgba(255,50,50,0.1); border:1px solid rgba(255,50,50,0.3); color:#ff6b6b;">
+                            <i class="fas fa-times mr-1"></i>Cancelar inscripcion
+                        </button>
+                    </form>
+                    {% else %}
+                    <form method="POST" action="/cliente/inscribir-clase/{{ c[0] }}">
+                        <button type="submit" class="w-full btn-gold py-2 rounded-lg font-bold text-sm">
+                            <i class="fas fa-plus mr-1"></i>Inscribirme
+                        </button>
+                    </form>
+                    {% endif %}
+                {% elif not session.get("usuario_id") %}
+                <a href="/login"
+                    class="block text-center py-2 rounded-lg text-sm"
+                    style="background:rgba(201,168,76,0.1); color:#c9a84c; border:1px solid rgba(201,168,76,0.3);">
+                    <i class="fas fa-lock mr-1"></i>Inicia sesion para inscribirte
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="col-span-3 text-center py-16 text-gray-500">
+            <i class="fas fa-running text-4xl mb-4 opacity-30"></i>
+            <p>No hay clases disponibles aun</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+function filtrar(dia) {
+    const cards = document.querySelectorAll('.clase-card');
+    cards.forEach(card => {
+        if (dia === 'todos' || card.dataset.dia === dia) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    // Resaltar boton activo
+    document.querySelectorAll('[id^="btn-"]').forEach(btn => {
+        btn.classList.remove('btn-gold');
+        btn.classList.add('card-dark');
+    });
+    document.getElementById('btn-' + dia).classList.add('btn-gold');
+    document.getElementById('btn-' + dia).classList.remove('card-dark');
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, #0a0a0a 0%, #1a1f6e 50%, #0a0a0a 100%);"></div>
+    <div class="absolute top-20 right-20 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background: #c9a84c;"></div>
+    <div class="absolute bottom-20 left-20 w-64 h-64 rounded-full opacity-10 blur-3xl" style="background: #023BE6;"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto" data-aos="fade-up">
+
+
+        <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none">
+            TRANSFORMA
+            <span class="block" style="color: #c9a84c;">TU BODY</span>
+        </h1>
+
+        <p class="text-gray-400 text-xl mb-10 max-w-2xl mx-auto">
+            El gimnasio mas completo de Medellin. Tres sedes, entrenadores profesionales
+            y planes para todos los niveles.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/registro" class="btn-gold px-10 py-4 rounded-xl text-lg">
+                Empieza Hoy
+            </a>
+            <a href="/cliente/membresias"
+                class="px-10 py-4 rounded-xl font-black text-white text-lg transition"
+                style="border: 2px solid rgba(201,168,76,0.4);">
+                Ver Planes
+            </a>
+        </div>
+
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <i class="fas fa-chevron-down text-2xl" style="color:#c9a84c;"></i>
+    </div>
+
+</section>
+
+<!-- ESTADISTICAS -->
+<section class="py-20 px-6" style="background:#0d0d0d;">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+
+        <div data-aos="fade-up">
+            <h2 class="text-5xl font-black text-gold">3</h2>
+            <p class="text-gray-400 mt-2">Sedes en Medellin</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+            <h2 class="text-5xl font-black text-gold">10+</h2>
+            <p class="text-gray-400 mt-2">Entrenadores</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-5xl font-black text-gold">500+</h2>
+            <p class="text-gray-400 mt-2">Clientes Activos</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+            <h2 class="text-5xl font-black text-gold">5</h2>
+            <p class="text-gray-400 mt-2">Tipos de Clases</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CLASES -->
+<section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl font-black mb-2">Nuestras <span class="text-gold">Clases</span></h2>
+            <p class="text-gray-400">Variedad para todos los gustos</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+            <div class="card-dark rounded-2xl p-6 text-center" data-aos="fade-up">
+                <div class="text-4xl mb-3">🚴</div>
+                <h3 class="font-black">Spinning</h3>
+                <p class="text-gray-400 text-sm mt-1">Cardio intenso</p>
+            </div>
+
+            <div class="card-dark rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-4xl mb-3">🧘</div>
+                <h3 class="font-black">Yoga</h3>
+                <p class="text-gray-400 text-sm mt-1">Flexibilidad y calma</p>
+            </div>
+
+            <div class="card-dark rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-4xl mb-3">💪</div>
+                <h3 class="font-black">Musculacion</h3>
+                <p class="text-gray-400 text-sm mt-1">Fuerza y masa</p>
+            </div>
+
+            <div class="card-dark rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-4xl mb-3">🕺</div>
+                <h3 class="font-black">Zumba</h3>
+                <p class="text-gray-400 text-sm mt-1">Baile y diversion</p>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-8" data-aos="fade-up">
+            <a href="/cliente/clases" class="btn-prime px-8 py-3 rounded-xl font-bold text-white">
+                Ver todas las clases
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- PLANES -->
+<section class="py-20 px-6" style="background:#0d0d0d;">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl font-black mb-2">Nuestros <span class="text-gold">Planes</span></h2>
+            <p class="text-gray-400">Sin contratos. Sin excusas.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div class="card-dark rounded-2xl p-8 text-center" data-aos="fade-up">
+                <h3 class="text-2xl font-black mb-2">Prime Estandar</h3>
+                <p class="text-gray-400 text-sm mb-4">Perfecto para empezar</p>
+                <div class="text-4xl font-black text-gold mb-6">$80.000</div>
+                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                    <li><i class="fas fa-check text-gold mr-2"></i>Acceso completo</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Todas las sedes</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Clases grupales</li>
+                </ul>
+                <a href="/registro" class="btn-gold px-6 py-3 rounded-xl block">Comenzar</a>
+            </div>
+
+            <div class="card-dark rounded-2xl p-8 text-center relative" data-aos="fade-up" data-aos-delay="100"
+                 style="border-color: #c9a84c;">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs font-black px-4 py-1 rounded-full"
+                     style="background:#c9a84c; color:#0a0a0a;">
+                    MAS POPULAR
+                </div>
+                <h3 class="text-2xl font-black mb-2">Prime Pro</h3>
+                <p class="text-gray-400 text-sm mb-4">El preferido de nuestros clientes</p>
+                <div class="text-4xl font-black text-gold mb-6">$210.000</div>
+                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                    <li><i class="fas fa-check text-gold mr-2"></i>Acceso completo</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Todas las sedes</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Clases grupales</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Ahorra 30%</li>
+                </ul>
+                <a href="/registro" class="btn-gold px-6 py-3 rounded-xl block">Comenzar</a>
+            </div>
+
+            <div class="card-dark rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-2xl font-black mb-2">Anual</h3>
+                <p class="text-gray-400 text-sm mb-4">El mejor precio del mercado</p>
+                <div class="text-4xl font-black text-gold mb-6">$700.000</div>
+                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                    <li><i class="fas fa-check text-gold mr-2"></i>Acceso completo</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Todas las sedes</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Clases grupales</li>
+                    <li><i class="fas fa-check text-gold mr-2"></i>Ahorra 50%</li>
+                </ul>
+                <a href="/registro" class="btn-gold px-6 py-3 rounded-xl block">Comenzar</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SEDES -->
+<section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl font-black mb-2">Nuestras <span class="text-gold">Sedes</span></h2>
+            <p class="text-gray-400">Siempre cerca de ti en Medellin</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="card-dark rounded-2xl p-6" data-aos="fade-up">
+                <i class="fas fa-map-marker-alt text-gold text-2xl mb-4"></i>
+                <h3 class="font-black text-lg mb-2">El Poblado</h3>
+                <p class="text-gray-400 text-sm">Calle 10 #43E-31, El Poblado</p>
+                <p class="text-gray-500 text-sm mt-1">Lunes a Viernes 5am - 10pm</p>
+            </div>
+
+            <div class="card-dark rounded-2xl p-6" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-map-marker-alt text-gold text-2xl mb-4"></i>
+                <h3 class="font-black text-lg mb-2">Laureles</h3>
+                <p class="text-gray-400 text-sm">Circular 73 #39-15, Laureles</p>
+                <p class="text-gray-500 text-sm mt-1">Lunes a Viernes 5am - 10pm</p>
+            </div>
+
+            <div class="card-dark rounded-2xl p-6" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-map-marker-alt text-gold text-2xl mb-4"></i>
+                <h3 class="font-black text-lg mb-2">Bello</h3>
+                <p class="text-gray-400 text-sm">Calle 50 #48-20, Centro, Bello</p>
+                <p class="text-gray-500 text-sm mt-1">Lunes a Viernes 5am - 10pm</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="py-20 px-6" style="background: linear-gradient(135deg, #1a1f6e, #0a0a0a);">
+    <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+        <h2 class="text-4xl font-black mb-4">Listo para empezar?</h2>
+        <p class="text-gray-300 mb-8">Unete a miles de personas que ya transformaron su vida con PRIME Gym</p>
+        <a href="/registro" class="btn-gold px-10 py-4 rounded-xl text-lg">
+            Registrate Gratis
+        </a>
+    </div>
+</section>
+
+{% endblock %}

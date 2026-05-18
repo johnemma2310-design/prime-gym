@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+        <h1 class="text-4xl font-black mb-2">Nuestros <span class="text-gold">Usuarios</span></h1>
+        <p class="text-gray-400">Historias reales de personas que transformaron su vida</p>
+    </div>
+
+    <!-- Boton para dejar resena si esta logueado -->
+    {% if session.get("usuario_id") and session.get("rol") != "admin" %}
+    <div class="text-center mb-10" data-aos="fade-up">
+        <a href="/cliente/mi-resena" class="btn-gold px-8 py-3 rounded-xl font-black text-lg">
+            <i class="fas fa-plus mr-2"></i>Dejar mi Reseña
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {% for r in resenas %}
+        <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up">
+
+            <!-- Fotos antes y despues -->
+            {% if r[5] or r[6] %}
+            <div class="grid grid-cols-2 gap-1 h-72">
+                {% if r[5] %}
+                <div class="relative overflow-hidden bg-black">
+                    <img src="/static/images/perfiles/{{ r[5] }}"
+                         class="w-full h-full object-contain">
+                    <div class="absolute bottom-0 left-0 right-0 text-center py-1 text-xs font-black"
+                         style="background:rgba(0,0,0,0.7); color:#ff6b6b;">ANTES</div>
+                </div>
+                {% endif %}
+                {% if r[6] %}
+                <div class="relative overflow-hidden bg-black">
+                    <img src="/static/images/perfiles/{{ r[6] }}"
+                         class="w-full h-full object-contain">
+                    <div class="absolute bottom-0 left-0 right-0 text-center py-1 text-xs font-black"
+                         style="background:rgba(0,0,0,0.7); color:#4ade80;">DESPUÉS</div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Solo foto normal si no hay antes/despues -->
+            {% elif r[3] %}
+            <div class="h-72 overflow-hidden bg-black">
+                <img src="/static/images/perfiles/{{ r[3] }}"
+                     class="w-full h-full object-contain">
+            </div>
+            {% endif %}
+
+            <!-- Video -->
+            {% if r[4] %}
+            <div class="overflow-hidden">
+                {% set video_id = r[4].split('v=')[-1].split('&')[0] if 'v=' in r[4] else r[4].split('/')[-1] %}
+                <iframe src="https://www.youtube.com/embed/{{ video_id }}"
+                    class="w-full" style="height:200px;"
+                    frameborder="0" allowfullscreen>
+                </iframe>
+            </div>
+            {% endif %}
+
+            <!-- Texto -->
+            <div class="p-6">
+                <div class="flex mb-3">
+                    {% for i in range(5) %}
+                    <i class="fas fa-star estrella text-sm"></i>
+                    {% endfor %}
+                </div>
+                <p class="text-gray-300 text-sm mb-4 italic">"{{ r[2] }}"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center"
+                         style="background:#1a1f6e;">
+                        <i class="fas fa-user text-gold"></i>
+                    </div>
+                    <span class="font-bold">{{ r[1] }}</span>
+                </div>
+            </div>
+
+        </div>
+        {% else %}
+        <div class="col-span-3 text-center py-16 text-gray-500">
+            <i class="fas fa-star text-4xl mb-4 opacity-30"></i>
+            <p>No hay reseñas disponibles aun</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-4xl mx-auto">
+
+    <!-- Titulo con foto -->
+    <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+
+        <div class="relative">
+            {% if usuario and usuario[7] %}
+            <img src="/static/images/perfiles/{{ usuario[7] }}?v={{ range(1, 99999) | random }}"
+                class="w-24 h-24 rounded-full object-cover border-4 border-yellow-600">
+            {% else %}
+            <div class="w-24 h-24 rounded-full flex items-center justify-center border-4 border-yellow-600"
+                 style="background:#1a1f6e;">
+                <i class="fas fa-user text-3xl text-gold"></i>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/cliente/subir-foto" enctype="multipart/form-data">
+                <label class="absolute bottom-0 right-0 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
+                       style="background:#c9a84c;">
+                    <i class="fas fa-camera text-black text-xs"></i>
+                    <input type="file" name="foto" accept="image/*" class="hidden"
+                           onchange="this.form.submit()">
+                </label>
+            </form>
+        </div>
+
+        <div>
+            <h1 class="text-3xl font-black">Mi <span class="text-gold">Perfil</span></h1>
+            <p class="text-gray-400 mt-1">Bienvenido, {{ session["nombre"].split()[0] }}</p>
+        </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Info personal -->
+        <div class="card-dark rounded-2xl p-6" data-aos="fade-up">
+            <h2 class="font-bold text-lg mb-4">
+                <i class="fas fa-user text-blue-500 mr-2"></i>Informacion Personal
+            </h2>
+            {% if usuario %}
+            <div class="space-y-3">
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Nombre</span>
+                    <span class="font-bold">{{ usuario[1] }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Email</span>
+                    <span>{{ usuario[2] }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Telefono</span>
+                    <span>{{ usuario[3] or "No registrado" }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Cedula</span>
+                    <span>{{ usuario[4] or "No registrada" }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Ciudad</span>
+                    <span>{{ usuario[5] or "No registrada" }}</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Membresia activa -->
+        <div class="card-dark rounded-2xl p-6" data-aos="fade-up">
+            <h2 class="font-bold text-lg mb-4">
+                <i class="fas fa-id-card text-blue-500 mr-2"></i>Mi Membresia
+            </h2>
+
+            {% if membresia %}
+            <div class="space-y-3">
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Plan</span>
+                    <span class="font-bold text-gold">{{ membresia[0] }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Inicio</span>
+                    <span>{{ membresia[2] }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Vence</span>
+                    <span>{{ membresia[3] }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Estado</span>
+                    <span class="text-green-400 font-bold">{{ membresia[4] }}</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-800 pb-2">
+                    <span class="text-gray-400">Total pagado</span>
+                    <span class="text-green-400 font-bold">${{ "{:,.0f}".format(membresia[5]) }}</span>
+                </div>
+            </div>
+
+            <!-- Botones cancelar y cambiar -->
+            <div class="mt-4 space-y-2">
+
+                <form method="POST" action="/cliente/cancelar-membresia/{{ membresia[6] }}">
+                    <button type="submit"
+                        onclick="return confirm('Seguro que quieres cancelar tu membresia?')"
+                        class="w-full py-2 rounded-lg font-bold text-sm transition"
+                        style="background:rgba(255,50,50,0.1); border:1px solid rgba(255,50,50,0.3); color:#ff6b6b;">
+                        <i class="fas fa-times mr-2"></i>Cancelar Membresia
+                    </button>
+                </form>
+
+                <button onclick="document.getElementById('cambiar-plan').classList.toggle('hidden')"
+                    class="w-full py-2 rounded-lg font-bold text-sm btn-prime">
+                    <i class="fas fa-exchange-alt mr-2"></i>Cambiar Plan
+                </button>
+
+                <div id="cambiar-plan" class="hidden mt-3 space-y-2">
+                    <p class="text-gray-400 text-xs mb-2">Selecciona tu nuevo plan:</p>
+                    {% for plan in planes %}
+                    <form method="POST" action="/cliente/cambiar-membresia/{{ membresia[6] }}/{{ plan[0] }}">
+                        <button type="submit"
+                            class="w-full py-2 px-3 rounded-lg text-sm card-dark flex justify-between items-center">
+                            <span class="font-bold">{{ plan[1] }}</span>
+                            <span class="text-gold">${{ "{:,.0f}".format(plan[3]) }}</span>
+                        </button>
+                    </form>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            {% else %}
+            <div class="text-center py-6">
+                <i class="fas fa-exclamation-circle text-yellow-500 text-3xl mb-3"></i>
+                <p class="text-gray-400 mb-4">No tienes una membresia activa</p>
+                <a href="/cliente/membresias" class="btn-gold px-6 py-2 rounded-lg font-bold text-sm">
+                    Ver planes disponibles
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Links rapidos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-up">
+        <a href="/cliente/clases" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-running text-blue-500 text-xl"></i>
+            <span class="font-bold">Ver Clases</span>
+        </a>
+        <a href="/cliente/entrenadores" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-dumbbell text-blue-500 text-xl"></i>
+            <span class="font-bold">Ver Entrenadores</span>
+        </a>
+        <a href="/cliente/sedes" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-map-marker-alt text-blue-500 text-xl"></i>
+            <span class="font-bold">Ver Sedes</span>
+        </a>
+        <a href="/cambiar-contrasena" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-key text-blue-500 text-xl"></i>
+            <span class="font-bold">Cambiar Contrasena</span>
+        </a>
+        <a href="/cliente/editar-perfil" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-edit text-gold text-xl"></i>
+            <span class="font-bold">Editar Perfil</span>
+        </a>
+
+        <a href="/cliente/historial" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-history text-gold text-xl"></i>
+            <span class="font-bold">Historial</span>
+        </a>
+
+        <a href="/cliente/mi-resena" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-star text-gold text-xl"></i>
+            <span class="font-bold">Dejar Reseña</span>
+        </a>
+
+        <a href="/cliente/mis-clases" class="card-dark rounded-2xl p-4 flex items-center gap-3">
+            <i class="fas fa-running text-gold text-xl"></i>
+            <span class="font-bold">Mis Clases</span>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

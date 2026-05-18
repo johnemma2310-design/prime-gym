@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!--  Pagina de Login  -->
+<div class="min-h-screen flex items-center justify-center px-4 pt-20">
+    <div class="w-full max-w-md" data-aos="fade-up">
+
+        <!-- Logo y titulo -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-black mb-2">
+                PRIME <span class="text-blue-500">GYM</span>
+            </h1>
+            <p class="text-gray-400">Inicia sesion para continuar</p>
+        </div>
+
+        
+
+        <!-- Tarjeta del formulario -->
+        <div class="card-dark rounded-2xl p-8">
+
+            <!-- Error si las credenciales son incorrectas -->
+            {% if error %}
+            <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            <!-- Formulario -->
+            <form method="POST" action="/login">
+
+                <!-- Email -->
+                <div class="mb-5">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </label>
+                    <input type="email" name="email" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="tucorreo@email.com">
+                </div>
+
+                <!-- Contrasena -->
+                <!-- Contrasena -->
+<div class="mb-6">
+    <label class="block text-gray-400 text-sm mb-2">
+        <i class="fas fa-lock mr-2"></i>Contrasena
+    </label>
+    <input type="password" name="contrasena" required
+        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+               text-white placeholder-gray-500 focus:outline-none
+               focus:border-blue-500 transition"
+        placeholder="••••••••">
+    <div class="text-right mt-1">
+        <a href="/olvide-contrasena" class="text-blue-400 hover:text-blue-300 text-xs transition">
+            ¿Olvidaste tu contrasena?
+        </a>
+    </div>
+</div>
+
+
+
+                <!-- Boton de login -->
+                <button type="submit"
+                    class="w-full btn-prime py-3 rounded-lg font-bold text-white text-lg">
+                    Iniciar Sesion
+                </button>
+
+            </form>
+
+            <!-- Link a registro -->
+            <p class="text-center text-gray-400 text-sm mt-6">
+                No tienes cuenta?
+                <a href="/registro" class="text-blue-400 hover:text-blue-300 font-bold transition">
+                    Registrate aqui
+                </a>
+            </p>
+            <p class="text-center text-gray-400 text-sm mt-3">
+                <a href="/olvide-contrasena" class="text-gray-500 hover:text-blue-400 transition">
+                    Olvidaste tu contrasena?
+                </a>
+            </p>            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-5xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Editar <span class="text-gold">Empleado</span></h1>
+            <p class="text-gray-400 mt-1">Actualiza la informacion del empleado</p>
+        </div>
+        <a href="/admin/empleados" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    {% if mensaje %}
+    <div class="bg-green-500 bg-opacity-20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-6">
+        <i class="fas fa-check-circle mr-2"></i>{{ mensaje }}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6">
+        <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+    </div>
+    {% endif %}
+
+    {% if empleado %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Columna izquierda: formulario -->
+        <div class="card-dark rounded-2xl p-8" data-aos="fade-up">
+            <form method="POST" action="/admin/empleados/editar/{{ empleado[0] }}">
+                <div class="space-y-4">
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Cedula</label>
+                        <input type="text" name="cedula" value="{{ empleado[1] or '' }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Nombre</label>
+                        <input type="text" name="nombre" required value="{{ empleado[2] }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Cargo</label>
+                        <select name="cargo"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                            <option value="Entrenador" {% if empleado[3]=='Entrenador' %}selected{% endif %}>Entrenador</option>
+                            <option value="Recepcionista" {% if empleado[3]=='Recepcionista' %}selected{% endif %}>Recepcionista</option>
+                            <option value="Administrador" {% if empleado[3]=='Administrador' %}selected{% endif %}>Administrador</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Especialidad</label>
+                        <input type="text" name="especialidad" value="{{ empleado[4] or '' }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Salario</label>
+                        <input type="number" name="salario" required value="{{ empleado[5] }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Telefono</label>
+                        <input type="text" name="telefono" value="{{ empleado[6] or '' }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Anos de experiencia</label>
+                        <input type="number" name="experiencia_anos" value="{{ empleado[7] or 0 }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Sede</label>
+                        <select name="sede"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                            <option value="" {% if not empleado[10] %}selected{% endif %}>Sin sede asignada</option>
+                            <option value="El Poblado" {% if empleado[10]=='El Poblado' %}selected{% endif %}>El Poblado</option>
+                            <option value="Laureles" {% if empleado[10]=='Laureles' %}selected{% endif %}>Laureles</option>
+                            <option value="Bello" {% if empleado[10]=='Bello' %}selected{% endif %}>Bello</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Video YouTube (link)</label>
+                        <input type="text" name="video_youtube" value="{{ empleado[8] or '' }}"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                            placeholder="https://youtube.com/...">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">Descripcion</label>
+                        <textarea name="descripcion" rows="3"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                            placeholder="Descripcion del empleado"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="mt-6 w-full btn-gold py-3 rounded-xl font-black text-lg">
+                    <i class="fas fa-save mr-2"></i>Guardar Cambios
+                </button>
+            </form>
+        </div>
+
+        <!-- Columna derecha: foto y video -->
+        <div class="space-y-6" data-aos="fade-up">
+
+            <!-- Foto del entrenador -->
+            <div class="card-dark rounded-2xl p-6 text-center">
+                <h3 class="font-bold text-lg mb-4 text-gold">
+                    <i class="fas fa-image mr-2"></i>Foto del Entrenador
+                </h3>
+
+                {% if empleado[9] %}
+                <img src="/static/images/perfiles/{{ empleado[9] }}"
+                     class="w-48 h-48 rounded-2xl object-cover mx-auto mb-4 border-4 border-yellow-600">
+                {% else %}
+                <div class="w-48 h-48 rounded-2xl flex items-center justify-center mx-auto mb-4 border-4 border-gray-600"
+                     style="background:#1a1f6e;">
+                    <i class="fas fa-user text-6xl text-gray-500"></i>
+                </div>
+                {% endif %}
+
+                <form method="POST" action="/admin/empleados/subir-foto/{{ empleado[0] }}"
+                      enctype="multipart/form-data">
+                    <label class="btn-gold px-6 py-2 rounded-lg font-bold cursor-pointer inline-block">
+                        <i class="fas fa-camera mr-2"></i>Cambiar Foto
+                        <input type="file" name="foto" accept="image/*" class="hidden"
+                               onchange="this.form.submit()">
+                    </label>
+                </form>
+            </div>
+
+            <!-- Video del entrenador -->
+            <div class="card-dark rounded-2xl p-6">
+                <h3 class="font-bold text-lg mb-4 text-gold">
+                    <i class="fab fa-youtube mr-2"></i>Video del Entrenador
+                </h3>
+
+                {% if empleado[8] %}
+                <div class="rounded-xl overflow-hidden">
+                    {% set video_id = empleado[8].split('v=')[-1].split('&')[0] if 'v=' in empleado[8] else empleado[8].split('/')[-1] %}
+                    <iframe
+                        src="https://www.youtube.com/embed/{{ video_id }}"
+                        class="w-full rounded-xl"
+                        style="height:220px;"
+                        frameborder="0"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                {% else %}
+                <div class="h-48 rounded-xl flex flex-col items-center justify-center"
+                     style="background:#0a0a0a; border:2px dashed #333;">
+                    <i class="fab fa-youtube text-4xl text-gray-600 mb-3"></i>
+                    <p class="text-gray-500 text-sm">Sin video asignado</p>
+                    <p class="text-gray-600 text-xs mt-1">Agrega un link de YouTube en el formulario</p>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

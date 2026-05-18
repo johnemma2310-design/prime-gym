@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <!-- Titulo -->
+    <div class="mb-8" data-aos="fade-up">
+        <h1 class="text-3xl font-black">Panel de <span class="text-blue-500">Administrador</span></h1>
+        <p class="text-gray-400 mt-1">Bienvenido, {{ session["nombre"] }}</p>
+    </div>
+
+    <!-- Tarjetas de estadisticas -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10" data-aos="fade-up">
+
+        <div class="card-dark rounded-2xl p-6 text-center">
+            <i class="fas fa-users text-blue-500 text-3xl mb-3"></i>
+            <h2 class="text-4xl font-black">{{ total_clientes }}</h2>
+            <p class="text-gray-400 mt-1">Clientes</p>
+        </div>
+
+        <div class="card-dark rounded-2xl p-6 text-center">
+            <i class="fas fa-dumbbell text-blue-500 text-3xl mb-3"></i>
+            <h2 class="text-4xl font-black">{{ total_empleados }}</h2>
+            <p class="text-gray-400 mt-1">Empleados</p>
+        </div>
+
+        <div class="card-dark rounded-2xl p-6 text-center">
+            <i class="fas fa-id-card text-blue-500 text-3xl mb-3"></i>
+            <h2 class="text-4xl font-black">{{ total_inscripciones }}</h2>
+            <p class="text-gray-400 mt-1">Inscripciones Activas</p>
+        </div>
+
+        <div class="card-dark rounded-2xl p-6 text-center">
+            <i class="fas fa-running text-blue-500 text-3xl mb-3"></i>
+            <h2 class="text-4xl font-black">{{ total_clases }}</h2>
+            <p class="text-gray-400 mt-1">Clases</p>
+        </div>
+
+    </div>
+
+    <!-- Menu de opciones -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up">
+
+        <a href="/admin/clientes" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-users text-blue-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Gestionar Clientes</h3>
+                <p class="text-gray-400 text-sm">Ver y administrar clientes</p>
+            </div>
+        </a>
+
+        <a href="/admin/empleados" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-user-tie text-blue-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Gestionar Empleados</h3>
+                <p class="text-gray-400 text-sm">Entrenadores y staff</p>
+            </div>
+        </a>
+
+        <a href="/admin/membresias" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-tags text-blue-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Gestionar Membresias</h3>
+                <p class="text-gray-400 text-sm">Planes y precios</p>
+            </div>
+        </a>
+
+        <a href="/admin/comentarios" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-comments text-blue-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Comentarios</h3>
+                <p class="text-gray-400 text-sm">Ver y moderar comentarios</p>
+            </div>
+        </a>
+
+        <a href="/admin/crear-admin" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-user-shield text-blue-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Crear Administrador</h3>
+                <p class="text-gray-400 text-sm">Agregar nuevo admin</p>
+            </div>
+        </a>
+        <a href="/cambiar-contrasena" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-key text-blue-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Cambiar Contraseña</h3>
+                <p class="text-gray-400 text-sm">Actualiza tu acceso</p>
+            </div>
+        </a>
+
+        <a href="/logout" class="card-dark rounded-2xl p-6 flex items-center gap-4 border-red-900">
+            <i class="fas fa-sign-out-alt text-red-500 text-2xl"></i>
+            <div>
+                <h3 class="font-bold text-red-400">Cerrar Sesion</h3>
+                <p class="text-gray-400 text-sm">Salir del panel</p>
+            </div>
+        </a>
+
+        <a href="/admin/inscripciones" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-clipboard-list text-gold text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Gestionar Inscripciones</h3>
+                <p class="text-gray-400 text-sm">Ver y cancelar inscripciones</p>
+            </div>
+        </a>
+
+        <a href="/admin/asignar-membresia" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-user-plus text-gold text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Asignar Membresía</h3>
+                <p class="text-gray-400 text-sm">Asignar plan a un cliente</p>
+            </div>
+        </a>
+
+        <a href="/admin/resenas" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-star text-gold text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Gestionar Reseñas</h3>
+                <p class="text-gray-400 text-sm">Testimonios de clientes</p>
+            </div>
+        </a>
+
+        <a href="/admin/clases" class="card-dark rounded-2xl p-6 flex items-center gap-4">
+            <i class="fas fa-running text-gold text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Gestionar Clases</h3>
+                <p class="text-gray-400 text-sm">Horarios y entrenadores</p>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

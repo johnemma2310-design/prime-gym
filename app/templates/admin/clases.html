@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Gestionar <span class="text-gold">Clases</span></h1>
+            <p class="text-gray-400 mt-1">Horarios y entrenadores</p>
+        </div>
+        <a href="/admin/" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    <!-- Formulario agregar clase -->
+    <div class="card-dark rounded-2xl p-6 mb-8" data-aos="fade-up">
+        <h2 class="font-bold text-lg mb-4">
+            <i class="fas fa-plus text-gold mr-2"></i>Agregar Clase
+        </h2>
+        <form method="POST" action="/admin/clases/agregar">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Nombre</label>
+                    <input type="text" name="nombre" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="Ej: Spinning, Yoga">
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Entrenador</label>
+                    <select name="empleado_id" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                        <option value="">Selecciona entrenador...</option>
+                        {% for e in entrenadores %}
+                        <option value="{{ e[0] }}">{{ e[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Dia</label>
+                    <select name="dia"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                        <option value="Lunes">Lunes</option>
+                        <option value="Martes">Martes</option>
+                        <option value="Miercoles">Miercoles</option>
+                        <option value="Jueves">Jueves</option>
+                        <option value="Viernes">Viernes</option>
+                        <option value="Sabado">Sabado</option>
+                        <option value="Domingo">Domingo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Hora</label>
+                    <input type="text" name="hora"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="Ej: 6:00am">
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Horario completo</label>
+                    <input type="text" name="horario"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="Ej: Lunes y Miercoles 6am">
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Capacidad maxima</label>
+                    <input type="number" name="capacidad_max" value="20"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Precio (0 = gratis)</label>
+                    <input type="number" name="precio" value="0"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="text-gray-400 text-sm block mb-1">Descripcion</label>
+                    <input type="text" name="descripcion"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="Descripcion de la clase">
+                </div>
+
+            </div>
+            <button type="submit" class="mt-4 btn-gold px-6 py-2 rounded-lg font-bold">
+                <i class="fas fa-plus mr-2"></i>Agregar Clase
+            </button>
+        </form>
+    </div>
+
+    <!-- Tabla de clases -->
+    <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up">
+        <table class="w-full">
+            <thead>
+                <tr style="background:rgba(201,168,76,0.15);">
+                    <th class="px-4 py-3 text-left text-sm font-bold">Clase</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Entrenador</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Dia</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Hora</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Capacidad</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Precio</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Accion</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in clases %}
+                <tr class="border-t border-gray-800 hover:bg-gray-800 transition">
+                    <td class="px-4 py-3 font-bold">{{ c[1] }}</td>
+                    <td class="px-4 py-3 text-gold">{{ c[2] }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[5] or "-" }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[6] or c[3] }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[4] }}</td>
+                    <td class="px-4 py-3">
+                        {% if c[8] and c[8] > 0 %}
+                        <span class="text-gold font-bold">${{ "{:,.0f}".format(c[8]) }}</span>
+                        {% else %}
+                        <span class="text-green-400 font-bold">Gratis</span>
+                        {% endif %}
+                    </td>
+                    <td class="px-4 py-3">
+                        <a href="/admin/clases/eliminar/{{ c[0] }}"
+                            onclick="return confirm('Eliminar esta clase?')"
+                            class="text-red-400 hover:text-red-300 text-sm">
+                            <i class="fas fa-trash mr-1"></i>Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="px-4 py-8 text-center text-gray-500">
+                        No hay clases registradas
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center px-4 pt-20">
+    <div class="w-full max-w-md" data-aos="fade-up">
+
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-black mb-2">
+                Nueva <span class="text-blue-500">Contrasena</span>
+            </h1>
+            <p class="text-gray-400">Escribe tu nueva contrasena</p>
+        </div>
+
+        <div class="card-dark rounded-2xl p-8">
+
+            {% if error %}
+            <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/reset/{{ token }}">
+
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-lock mr-2"></i>Nueva contrasena
+                    </label>
+                    <input type="password" name="contrasena" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Minimo 6 caracteres">
+                </div>
+
+                <button type="submit"
+                    class="w-full btn-prime py-3 rounded-lg font-bold text-white text-lg">
+                    Cambiar Contrasena
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

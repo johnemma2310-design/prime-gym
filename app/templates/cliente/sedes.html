@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+        <h1 class="text-4xl font-black mb-2">Nuestras <span class="text-gold">Sedes</span></h1>
+        <p class="text-gray-400">Tres sedes en Medellin para tu comodidad</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Sede 1 El Poblado -->
+        <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up">
+            <div class="h-48 overflow-hidden">
+                <img src="/static/images/sedes/poblado.jpg"
+                     class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-black mb-4">PRIME Gym - El Poblado</h3>
+                <div class="space-y-3 text-sm">
+                    <p class="flex items-start gap-2 text-gray-400">
+                        <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                        Calle 10 #43E-31, El Poblado
+                    </p>
+                    <p class="flex items-center gap-2 text-gray-400">
+                        <i class="fas fa-phone text-gold"></i>
+                        604 311 2233
+                    </p>
+                    <p class="flex items-start gap-2 text-gray-400">
+                        <i class="fas fa-clock text-gold mt-1"></i>
+                        Lunes a Viernes 5am-10pm | Sabados 6am-8pm
+                    </p>
+                </div>
+                <a href="https://maps.google.com/?q=El+Poblado+Medellin" target="_blank"
+                    class="mt-4 flex items-center gap-2 btn-gold px-4 py-2 rounded-lg text-sm font-bold justify-center">
+                    <i class="fas fa-map"></i>Ver en Google Maps
+                </a>
+            </div>
+        </div>
+
+        <!-- Sede 2 Laureles -->
+        <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+            <div class="h-48 overflow-hidden">
+                <img src="/static/images/sedes/laureles.jpg"
+                     class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-black mb-4">PRIME Gym - Laureles</h3>
+                <div class="space-y-3 text-sm">
+                    <p class="flex items-start gap-2 text-gray-400">
+                        <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                        Circular 73 #39-15, Laureles
+                    </p>
+                    <p class="flex items-center gap-2 text-gray-400">
+                        <i class="fas fa-phone text-gold"></i>
+                        604 322 4455
+                    </p>
+                    <p class="flex items-start gap-2 text-gray-400">
+                        <i class="fas fa-clock text-gold mt-1"></i>
+                        Lunes a Viernes 5am-10pm | Sabados 6am-8pm
+                    </p>
+                </div>
+                <a href="https://maps.google.com/?q=Laureles+Medellin" target="_blank"
+                    class="mt-4 flex items-center gap-2 btn-gold px-4 py-2 rounded-lg text-sm font-bold justify-center">
+                    <i class="fas fa-map"></i>Ver en Google Maps
+                </a>
+            </div>
+        </div>
+
+        <!-- Sede 3 Bello -->
+        <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+            <div class="h-48 overflow-hidden">
+                <img src="/static/images/sedes/bello.jpg"
+                     class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-black mb-4">PRIME Gym - Bello</h3>
+                <div class="space-y-3 text-sm">
+                    <p class="flex items-start gap-2 text-gray-400">
+                        <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                        Calle 50 #48-20, Centro, Bello
+                    </p>
+                    <p class="flex items-center gap-2 text-gray-400">
+                        <i class="fas fa-phone text-gold"></i>
+                        604 333 6677
+                    </p>
+                    <p class="flex items-start gap-2 text-gray-400">
+                        <i class="fas fa-clock text-gold mt-1"></i>
+                        Lunes a Viernes 5am-10pm | Sabados 6am-8pm
+                    </p>
+                </div>
+                <a href="https://maps.google.com/?q=Bello+Antioquia" target="_blank"
+                    class="mt-4 flex items-center gap-2 btn-gold px-4 py-2 rounded-lg text-sm font-bold justify-center">
+                    <i class="fas fa-map"></i>Ver en Google Maps
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
