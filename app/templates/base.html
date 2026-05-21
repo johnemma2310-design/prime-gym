@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME Gym</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+        :root {
+            --azul-oscuro:  #1a1f6e;
+            --dorado:       #c9a84c;
+            --negro:        #0a0a0a;
+            --azul-medio:   #023BE6;
+            --dorado-claro: #e8c96a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--negro);
+            color: white;
+        }
+
+        .navbar-scroll {
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+        }
+
+        .btn-prime {
+            background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+            transition: all 0.3s ease;
+            color: white;
+        }
+        .btn-prime:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+            background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+            transition: all 0.3s ease;
+            color: #0a0a0a;
+            font-weight: 900;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+        }
+
+        .card-dark {
+            background: #111827;
+            border: 1px solid rgba(201,168,76,0.15);
+            transition: all 0.3s ease;
+        }
+        .card-dark:hover {
+            border-color: var(--dorado);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(201,168,76,0.1);
+        }
+
+        .text-gold       { color: var(--dorado); }
+        .text-gold-light { color: var(--dorado-claro); }
+        .estrella        { color: var(--dorado); }
+
+        ::-webkit-scrollbar       { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--negro); }
+        ::-webkit-scrollbar-thumb { background: var(--azul-oscuro); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--dorado); }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 navbar-scroll py-4 px-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3">
+            <img src="/static/images/logo.png" alt="PRIME GYM" class="h-10">
+            <span class="text-2xl font-black text-white">PRIME <span class="text-gold">GYM</span></span>
+        </a>
+
+        <!-- Links -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="/" class="text-gray-300 hover:text-white transition">Inicio</a>
+            <a href="/cliente/entrenadores" class="text-gray-300 hover:text-white transition">Entrenadores</a>
+            <a href="/cliente/clases" class="text-gray-300 hover:text-white transition">Clases</a>
+            <a href="/cliente/sedes" class="text-gray-300 hover:text-white transition">Sedes</a>
+            <a href="/cliente/membresias" class="text-gray-300 hover:text-white transition">Membresias</a>
+            <a href="/resenas" class="text-gray-300 hover:text-white transition">Reseñas</a>
+        </div>
+
+        <!-- Sesion -->
+        <div class="flex items-center gap-4">
+            {% if session.get("nombre") %}
+                <span class="text-gray-400">Hola, {{ session["nombre"].split()[0] }}</span>
+                {% if session.get("rol") == "admin" %}
+                    <a href="/admin/" class="btn-prime px-4 py-2 rounded-lg text-sm font-bold">Panel Admin</a>
+                {% else %}
+                    <a href="/cliente/perfil" class="btn-prime px-4 py-2 rounded-lg text-sm font-bold">Mi Perfil</a>
+                {% endif %}
+                <a href="/logout" class="text-gray-400 hover:text-red-400 text-sm transition">Salir</a>
+            {% else %}
+                <a href="/login" class="text-gray-300 hover:text-white transition text-sm">Iniciar Sesion</a>
+                <a href="/registro" class="btn-gold px-4 py-2 rounded-lg text-sm">Registrarse</a>
+            {% endif %}
+        </div>
+    </div>
+    
+</nav>
+
+<!-- Contenido -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="border-t py-12 px-6 mt-20" style="background:#0d0d0d; border-color:rgba(201,168,76,0.2);">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <img src="/static/images/logo.png" alt="PRIME GYM" class="h-10">
+                <h3 class="text-xl font-black">PRIME <span class="text-gold">GYM</span></h3>
+            </div>
+            <p class="text-gray-400 text-sm">El gimnasio mas completo de Medellin. Transforma tu cuerpo, transforma tu vida.</p>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4 text-gold">Sedes</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><i class="fas fa-map-marker-alt mr-2 text-gold"></i>El Poblado</li>
+                <li><i class="fas fa-map-marker-alt mr-2 text-gold"></i>Laureles</li>
+                <li><i class="fas fa-map-marker-alt mr-2 text-gold"></i>Bello</li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4 text-gold">Contacto</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><i class="fas fa-phone mr-2 text-gold"></i>604 311 2233</li>
+                <li><i class="fas fa-envelope mr-2 text-gold"></i>info@primegym.co</li>
+                <li><i class="fab fa-instagram mr-2 text-gold"></i>@primegym.co</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-center text-gray-600 text-sm mt-8">
+        © 2026 PRIME Gym. Todos los derechos reservados.
+    </div>
+</footer>
+
+<script>AOS.init({ duration: 800, once: true });</script>
+
+</body>
+</html>

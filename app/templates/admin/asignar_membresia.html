@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-2xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Asignar <span class="text-gold">Membresía</span></h1>
+            <p class="text-gray-400 mt-1">Asigna un plan a un cliente manualmente</p>
+        </div>
+        <a href="/admin/" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    {% if mensaje %}
+    <div class="bg-green-500 bg-opacity-20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-6">
+        <i class="fas fa-check-circle mr-2"></i>{{ mensaje }}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6">
+        <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+    </div>
+    {% endif %}
+
+    <div class="card-dark rounded-2xl p-8" data-aos="fade-up">
+        <form method="POST" action="/admin/asignar-membresia">
+
+            <!-- Cliente -->
+            <div class="mb-5">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fas fa-user mr-2"></i>Cliente
+                </label>
+                <select name="usuario_id" required
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-600">
+                    <option value="">Selecciona un cliente...</option>
+                    {% for c in clientes %}
+                    <option value="{{ c[0] }}">{{ c[1] }} — {{ c[2] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Membresia -->
+            <div class="mb-5">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fas fa-tags mr-2"></i>Plan
+                </label>
+                <select name="membresia_id" required
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-600">
+                    <option value="">Selecciona un plan...</option>
+                    {% for m in membresias %}
+                    <option value="{{ m[0] }}">{{ m[1] }} — ${{ "{:,.0f}".format(m[3]) }} ({{ m[2] }} días)</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Fecha inicio -->
+            <div class="mb-6">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fas fa-calendar mr-2"></i>Fecha de inicio
+                </label>
+                <input type="date" name="fecha_inicio" required
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-600">
+            </div>
+
+            <button type="submit" class="w-full btn-gold py-3 rounded-xl font-black text-lg">
+                <i class="fas fa-plus mr-2"></i>Asignar Membresía
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

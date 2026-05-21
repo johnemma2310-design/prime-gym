@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Gestionar <span class="text-blue-500">Clientes</span></h1>
+            <p class="text-gray-400 mt-1">Todos los clientes registrados</p>
+        </div>
+        <a href="/admin/" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up">
+        <table class="w-full">
+            <thead>
+                <tr class="bg-blue-600 bg-opacity-30">
+                    <th class="px-4 py-3 text-left text-sm font-bold">Nombre</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Email</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Cedula</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Telefono</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Ciudad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in clientes %}
+                <tr class="border-t border-gray-800 hover:bg-gray-800 transition">
+                    <td class="px-4 py-3 font-bold">{{ c[2] }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[3] }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[1] or "-" }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[4] or "-" }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ c[5] or "-" }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="px-4 py-8 text-center text-gray-500">
+                        No hay clientes registrados
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

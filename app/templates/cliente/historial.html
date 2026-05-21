@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-4xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Historial de <span class="text-gold">Membresías</span></h1>
+            <p class="text-gray-400 mt-1">Todos tus planes anteriores y actuales</p>
+        </div>
+        <a href="/cliente/perfil" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    {% if historial %}
+    <div class="space-y-4">
+        {% for h in historial %}
+        <div class="card-dark rounded-2xl p-6" data-aos="fade-up">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="text-xl font-black text-gold mb-1">{{ h[0] }}</h3>
+                    <p class="text-gray-400 text-sm mb-3">{{ h[1] or "" }}</p>
+                    <div class="flex gap-6 text-sm text-gray-400">
+                        <span><i class="fas fa-calendar mr-1"></i>Inicio: {{ h[2] }}</span>
+                        <span><i class="fas fa-calendar-check mr-1"></i>Fin: {{ h[3] }}</span>
+                    </div>
+                </div>
+                <div class="text-right">
+                    {% if h[4] == 'Activa' %}
+                    <span class="text-green-400 font-bold text-sm px-3 py-1 rounded-full"
+                          style="background:rgba(74,222,128,0.1);">● Activa</span>
+                    {% elif h[4] == 'Cancelada' %}
+                    <span class="text-red-400 font-bold text-sm px-3 py-1 rounded-full"
+                          style="background:rgba(248,113,113,0.1);">● Cancelada</span>
+                    {% else %}
+                    <span class="text-yellow-400 font-bold text-sm px-3 py-1 rounded-full"
+                          style="background:rgba(250,204,21,0.1);">● {{ h[4] }}</span>
+                    {% endif %}
+                    <p class="text-gold font-black text-xl mt-2">${{ "{:,.0f}".format(h[5]) }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="card-dark rounded-2xl p-12 text-center" data-aos="fade-up">
+        <i class="fas fa-history text-4xl text-gray-600 mb-4"></i>
+        <p class="text-gray-400 mb-4">No tienes membresías registradas aún</p>
+        <a href="/cliente/membresias" class="btn-gold px-6 py-2 rounded-xl font-bold text-sm">
+            Ver planes disponibles
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

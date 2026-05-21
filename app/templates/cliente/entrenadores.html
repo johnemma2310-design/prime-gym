@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="text-center mb-12" data-aos="fade-up">
+        <h1 class="text-4xl font-black mb-2">Nuestros <span class="text-gold">Entrenadores</span></h1>
+        <p class="text-gray-400">Profesionales listos para transformar tu vida</p>
+    </div>
+
+    <style>
+        .flip-card { perspective: 1000px; height: 600px; }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s;
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.flipped { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+    </style>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        {% for e in entrenadores %}
+        <div class="flip-card" data-aos="fade-up">
+            <div class="flip-card-inner" id="card-{{ e[0] }}">
+
+                <!-- CARA 1: info + comentarios -->
+                <div class="flip-card-front card-dark flex flex-col">
+
+                    <!-- Foto cara -->
+                    <div class="h-48 overflow-hidden flex-shrink-0 relative">
+                        {% if e[5] %}
+                        <img src="/static/images/perfiles/{{ e[5] }}"
+                             class="w-full h-full object-cover object-top">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center"
+                             style="background:linear-gradient(135deg,#1a1f6e,#0a0a0a);">
+                            <i class="fas fa-user text-6xl text-gold opacity-30"></i>
+                        </div>
+                        {% endif %}
+
+                        <!-- Boton girar -->
+                        <button onclick="document.getElementById('card-{{ e[0] }}').classList.add('flipped')"
+                            class="absolute bottom-2 right-2 px-3 py-1 rounded-full text-xs font-bold"
+                            style="background:rgba(201,168,76,0.9); color:#0a0a0a;">
+                            <i class="fas fa-expand mr-1"></i>Ver foto
+                        </button>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-4 flex-1 overflow-y-auto">
+                        <h3 class="text-lg font-black mb-1">{{ e[1] }}</h3>
+                        <p class="text-gold text-sm font-bold mb-1">{{ e[2] or "Entrenador" }}</p>
+                        <p class="text-gray-400 text-sm mb-3">{{ e[3] or 0 }} años de experiencia</p>
+
+                        {% if e[6] %}
+                        <a href="{{ e[6] }}" target="_blank"
+                            class="flex items-center gap-1 text-red-400 text-xs mb-3">
+                            <i class="fab fa-youtube"></i>Ver video
+                        </a>
+                        {% endif %}
+
+                        <!-- Comentarios -->
+                        <div class="border-t border-gray-700 pt-3 mb-3">
+                            <p class="text-xs font-bold text-gray-300 mb-2">Comentarios</p>
+                            {% set tiene = [] %}
+                            {% for c in comentarios %}
+                                {% if c[0] == e[0] %}
+                                {% set _ = tiene.append(1) %}
+                                <div class="bg-black bg-opacity-30 rounded-lg p-2 mb-2">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-bold">{{ c[1] }}</span>
+                                        <div>
+                                            {% for i in range(c[3]) %}
+                                            <i class="fas fa-star estrella text-xs"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-400 text-xs">{{ c[2] }}</p>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                            {% if tiene|length == 0 %}
+                            <p class="text-gray-600 text-xs">Sin comentarios aun</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Comentar solo si esta logueado -->
+                        {% if session.get("usuario_id") %}
+                        <form method="POST" action="/cliente/comentar/{{ e[0] }}">
+                            <textarea name="comentario" required rows="2"
+                                class="w-full bg-black bg-opacity-30 border border-gray-700 rounded-lg px-3 py-2 text-white text-xs focus:outline-none mb-2"
+                                placeholder="Deja tu comentario..."></textarea>
+                            <div class="flex items-center gap-2">
+                                <select name="calificacion"
+                                    class="bg-black bg-opacity-30 border border-gray-700 rounded-lg px-2 py-1 text-white text-xs">
+                                    <option value="5">⭐⭐⭐⭐⭐</option>
+                                    <option value="4">⭐⭐⭐⭐</option>
+                                    <option value="3">⭐⭐⭐</option>
+                                    <option value="2">⭐⭐</option>
+                                    <option value="1">⭐</option>
+                                </select>
+                                <button type="submit" class="btn-gold px-3 py-1 rounded-lg text-xs font-bold">
+                                    Comentar
+                                </button>
+                            </div>
+                        </form>
+                        {% else %}
+                        <a href="/login"
+                            class="block text-center text-xs py-2 rounded-lg mt-2"
+                            style="background:rgba(201,168,76,0.1); color:#c9a84c; border:1px solid rgba(201,168,76,0.3);">
+                            <i class="fas fa-lock mr-1"></i>Inicia sesion para comentar
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- CARA 2: solo foto completa -->
+                <div class="flip-card-back relative">
+                    {% if e[5] %}
+                    <img src="/static/images/perfiles/{{ e[5] }}"
+                         class="w-full h-full object-cover object-center">
+                    {% else %}
+                    <div class="w-full h-full flex flex-col items-center justify-center"
+                         style="background:linear-gradient(135deg,#1a1f6e,#0a0a0a);">
+                        <i class="fas fa-user text-8xl text-gold opacity-20 mb-4"></i>
+                        <p class="text-gray-500">Sin foto</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Nombre sobre la foto -->
+                    <div class="absolute bottom-0 left-0 right-0 p-4"
+                         style="background:linear-gradient(transparent, rgba(0,0,0,0.85));">
+                        <h3 class="text-xl font-black text-white">{{ e[1] }}</h3>
+                        <p class="text-gold text-sm">{{ e[2] or "Entrenador" }}</p>
+                    </div>
+
+                    <!-- Boton volver -->
+                    <button onclick="document.getElementById('card-{{ e[0] }}').classList.remove('flipped')"
+                        class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold"
+                        style="background:rgba(201,168,76,0.9); color:#0a0a0a;">
+                        <i class="fas fa-arrow-left mr-1"></i>Volver
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        {% else %}
+        <div class="col-span-3 text-center py-16 text-gray-500">
+            <i class="fas fa-dumbbell text-4xl mb-4 opacity-30"></i>
+            <p>No hay entrenadores disponibles aun</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

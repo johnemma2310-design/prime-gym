@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-2xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Mi <span class="text-gold">Reseña</span></h1>
+            <p class="text-gray-400 mt-1">Comparte tu transformacion con la comunidad</p>
+        </div>
+        <a href="/cliente/perfil" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    {% if mensaje %}
+    <div class="bg-green-500 bg-opacity-20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-6">
+        <i class="fas fa-check-circle mr-2"></i>{{ mensaje }}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6">
+        <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+    </div>
+    {% endif %}
+
+    <div class="card-dark rounded-2xl p-8" data-aos="fade-up">
+        <form method="POST" action="/cliente/mi-resena" enctype="multipart/form-data">
+
+            <!-- Texto de la resena -->
+            <div class="mb-5">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fas fa-quote-left mr-2 text-gold"></i>Tu experiencia
+                </label>
+                <textarea name="texto" required rows="4"
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-600"
+                    placeholder="Ej: Este gimnasio cambio mi vida, en 3 meses baje 10kg..."></textarea>
+            </div>
+
+            <!-- Foto antes -->
+            <div class="mb-5">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fas fa-image mr-2 text-gold"></i>Foto ANTES
+                </label>
+                <div class="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center hover:border-yellow-600 transition"
+                     id="zona-antes">
+                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-500 mb-2"></i>
+                    <p class="text-gray-500 text-sm mb-2">Sube tu foto de antes</p>
+                    <input type="file" name="foto_antes" accept="image/*"
+                           class="hidden" id="input-antes"
+                           onchange="previewImage(this, 'preview-antes')">
+                    <label for="input-antes" class="btn-gold px-4 py-2 rounded-lg text-sm cursor-pointer">
+                        Seleccionar foto
+                    </label>
+                    <img id="preview-antes" class="hidden mt-3 mx-auto rounded-lg max-h-40 object-cover">
+                </div>
+            </div>
+
+            <!-- Foto despues -->
+            <div class="mb-5">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fas fa-image mr-2 text-gold"></i>Foto DESPUÉS
+                </label>
+                <div class="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center hover:border-yellow-600 transition">
+                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-500 mb-2"></i>
+                    <p class="text-gray-500 text-sm mb-2">Sube tu foto de despues</p>
+                    <input type="file" name="foto_despues" accept="image/*"
+                           class="hidden" id="input-despues"
+                           onchange="previewImage(this, 'preview-despues')">
+                    <label for="input-despues" class="btn-gold px-4 py-2 rounded-lg text-sm cursor-pointer">
+                        Seleccionar foto
+                    </label>
+                    <img id="preview-despues" class="hidden mt-3 mx-auto rounded-lg max-h-40 object-cover">
+                </div>
+            </div>
+
+            <!-- Video opcional -->
+            <div class="mb-6">
+                <label class="block text-gray-400 text-sm mb-2">
+                    <i class="fab fa-youtube mr-2 text-red-400"></i>Video YouTube (opcional)
+                </label>
+                <input type="text" name="video_youtube"
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-600"
+                    placeholder="https://youtube.com/...">
+            </div>
+
+            <button type="submit" class="w-full btn-gold py-3 rounded-xl font-black text-lg">
+                <i class="fas fa-paper-plane mr-2"></i>Enviar Reseña
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+function previewImage(input, previewId) {
+    const preview = document.getElementById(previewId);
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            preview.src = e.target.result;
+            preview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
+{% endblock %}

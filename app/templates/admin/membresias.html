@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-7xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Gestionar <span class="text-blue-500">Membresias</span></h1>
+            <p class="text-gray-400 mt-1">Planes y precios del gimnasio</p>
+        </div>
+        <a href="/admin/" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    <!-- Formulario agregar membresia -->
+    <div class="card-dark rounded-2xl p-6 mb-8" data-aos="fade-up">
+        <h2 class="font-bold text-lg mb-4"><i class="fas fa-plus text-blue-500 mr-2"></i>Agregar Membresia</h2>
+        <form method="POST" action="/admin/membresias/agregar">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Nombre</label>
+                    <input type="text" name="nombre" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500"
+                        placeholder="Ej: Mensual">
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Duracion (dias)</label>
+                    <input type="number" name="duracion_dias" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500"
+                        placeholder="30">
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Precio</label>
+                    <input type="number" name="precio" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500"
+                        placeholder="80000">
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Descripcion</label>
+                    <input type="text" name="descripcion"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500"
+                        placeholder="Descripcion del plan">
+                </div>
+            </div>
+            <button type="submit" class="mt-4 btn-prime px-6 py-2 rounded-lg font-bold text-white">
+                <i class="fas fa-plus mr-2"></i>Agregar
+            </button>
+        </form>
+    </div>
+
+    <!-- Tabla membresias -->
+    <div class="card-dark rounded-2xl overflow-hidden" data-aos="fade-up">
+        <table class="w-full">
+            <thead>
+                <tr class="bg-blue-600 bg-opacity-30">
+                    <th class="px-4 py-3 text-left text-sm font-bold">Nombre</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Duracion</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Precio</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Descripcion</th>
+                    <th class="px-4 py-3 text-left text-sm font-bold">Accion</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in membresias %}
+                <tr class="border-t border-gray-800 hover:bg-gray-800 transition">
+                    <td class="px-4 py-3 font-bold">{{ m[1] }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ m[2] }} dias</td>
+                    <td class="px-4 py-3 text-green-400 font-bold">${{ "{:,.0f}".format(m[3]) }}</td>
+                    <td class="px-4 py-3 text-gray-400">{{ m[4] or "-" }}</td>
+                    <td class="px-4 py-3">
+                        <a href="/admin/membresias/eliminar/{{ m[0] }}"
+                            onclick="return confirm('Eliminar esta membresia?')"
+                            class="text-red-400 hover:text-red-300 text-sm">
+                            <i class="fas fa-trash mr-1"></i>Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="px-4 py-8 text-center text-gray-500">
+                        No hay membresias registradas
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

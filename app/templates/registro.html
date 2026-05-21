@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!--  Pagina de Registro  -->
+<div class="min-h-screen flex items-center justify-center px-4 pt-20 pb-10">
+    <div class="w-full max-w-md" data-aos="fade-up">
+
+        <!-- Titulo -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-black mb-2">
+                PRIME <span class="text-blue-500">GYM</span>
+            </h1>
+            <p class="text-gray-400">Crea tu cuenta y empieza hoy!</p>
+        </div>
+
+        <!-- Tarjeta -->
+        <div class="card-dark rounded-2xl p-8">
+
+            {% if error %}
+            <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/registro">
+
+                <!-- Nombre -->
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-user mr-2"></i>Nombre completo
+                    </label>
+                    <input type="text" name="nombre" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Tu nombre">
+                </div>
+
+                <!-- Cedula -->
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-id-card mr-2"></i>Cedula
+                    </label>
+                    <input type="text" name="cedula" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Tu numero de cedula">
+                </div>
+
+                <!-- Email -->
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </label>
+                    <input type="email" name="email" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="tucorreo@email.com">
+                </div>
+
+                <!-- Telefono -->
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-phone mr-2"></i>Telefono
+                    </label>
+                    <input type="text" name="telefono"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="3001234567">
+                </div>
+
+                <!-- Contrasena -->
+                <div class="mb-6">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-lock mr-2"></i>Contrasena
+                    </label>
+                    <input type="password" name="contrasena" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Minimo 6 caracteres">
+                </div>
+
+                <button type="submit"
+                    class="w-full btn-prime py-3 rounded-lg font-bold text-white text-lg">
+                    Crear cuenta
+                </button>
+
+            </form>
+
+            <p class="text-center text-gray-400 text-sm mt-6">
+                Ya tienes cuenta?
+                <a href="/login" class="text-blue-400 hover:text-blue-300 font-bold transition">
+                    Inicia sesion
+                </a>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

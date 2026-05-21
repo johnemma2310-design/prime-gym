@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="pt-24 px-6 max-w-5xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8" data-aos="fade-up">
+        <div>
+            <h1 class="text-3xl font-black">Gestionar <span class="text-gold">Reseñas</span></h1>
+            <p class="text-gray-400 mt-1">Testimonios de clientes</p>
+        </div>
+        <a href="/admin/" class="text-gray-400 hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>Volver
+        </a>
+    </div>
+
+    <!-- Formulario agregar resena -->
+    <div class="card-dark rounded-2xl p-6 mb-8" data-aos="fade-up">
+        <h2 class="font-bold text-lg mb-4">
+            <i class="fas fa-plus text-gold mr-2"></i>Agregar Reseña
+        </h2>
+        <form method="POST" action="/admin/resenas/agregar" enctype="multipart/form-data">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Nombre del cliente</label>
+                    <input type="text" name="nombre" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="Ej: Juan Perez">
+                </div>
+
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">Video YouTube (opcional)</label>
+                    <input type="text" name="video_youtube"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="https://youtube.com/...">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="text-gray-400 text-sm block mb-1">Reseña</label>
+                    <textarea name="texto" required rows="3"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600"
+                        placeholder="Ej: Este gimnasio cambio mi vida..."></textarea>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="text-gray-400 text-sm block mb-1">Foto del cliente</label>
+                    <input type="file" name="foto" accept="image/*"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-600">
+                </div>
+
+            </div>
+
+            <button type="submit" class="mt-4 btn-gold px-6 py-2 rounded-lg font-bold">
+                <i class="fas fa-plus mr-2"></i>Agregar Reseña
+            </button>
+        </form>
+    </div>
+
+    <!-- Lista de resenas -->
+    <div class="space-y-4" data-aos="fade-up">
+        {% for r in resenas %}
+        <div class="card-dark rounded-2xl p-6 flex gap-6 items-start">
+
+            <!-- Foto -->
+            {% if r[3] %}
+            <img src="/static/images/perfiles/{{ r[3] }}"
+                 class="w-20 h-20 rounded-xl object-cover border-2 border-yellow-600 flex-shrink-0">
+            {% else %}
+            <div class="w-20 h-20 rounded-xl flex items-center justify-center border-2 border-gray-600 flex-shrink-0"
+                 style="background:#1a1f6e;">
+                <i class="fas fa-user text-2xl text-gray-500"></i>
+            </div>
+            {% endif %}
+
+            <div class="flex-1">
+                <h3 class="font-black text-lg text-gold mb-1">{{ r[1] }}</h3>
+                <p class="text-gray-300 text-sm italic mb-2">"{{ r[2] }}"</p>
+                {% if r[4] %}
+                <a href="{{ r[4] }}" target="_blank" class="text-red-400 text-sm">
+                    <i class="fab fa-youtube mr-1"></i>Ver video
+                </a>
+                {% endif %}
+            </div>
+
+            <a href="/admin/resenas/eliminar/{{ r[0] }}"
+                onclick="return confirm('Eliminar esta resena?')"
+                class="text-red-400 hover:text-red-300 text-sm flex-shrink-0">
+                <i class="fas fa-trash"></i>
+            </a>
+
+        </div>
+        {% else %}
+        <div class="card-dark rounded-2xl p-8 text-center text-gray-500">
+            No hay reseñas agregadas aun
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center px-4 pt-20">
+    <div class="w-full max-w-md" data-aos="fade-up">
+
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-black mb-2">
+                Cambiar <span class="text-blue-500">Contrasena</span>
+            </h1>
+            <p class="text-gray-400">Actualiza tu contrasena de acceso</p>
+        </div>
+
+        <div class="card-dark rounded-2xl p-8">
+
+            {% if mensaje %}
+            <div class="bg-green-500 bg-opacity-20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                <i class="fas fa-check-circle mr-2"></i>{{ mensaje }}
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="bg-red-500 bg-opacity-20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/cambiar-contrasena">
+
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-lock mr-2"></i>Contrasena actual
+                    </label>
+                    <input type="password" name="contrasena_actual" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Tu contrasena actual">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-lock mr-2"></i>Nueva contrasena
+                    </label>
+                    <input type="password" name="contrasena_nueva" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Nueva contrasena">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-400 text-sm mb-2">
+                        <i class="fas fa-lock mr-2"></i>Confirmar nueva contrasena
+                    </label>
+                    <input type="password" name="confirmar" required
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3
+                               text-white placeholder-gray-500 focus:outline-none
+                               focus:border-blue-500 transition"
+                        placeholder="Repite la nueva contrasena">
+                </div>
+
+                <button type="submit"
+                    class="w-full btn-prime py-3 rounded-lg font-bold text-white text-lg">
+                    Actualizar Contrasena
+                </button>
+
+            </form>
+
+            <p class="text-center text-gray-400 text-sm mt-6">
+                {% if session.get("rol") == "admin" %}
+                <a href="/admin/" class="text-blue-400 hover:text-blue-300 transition">
+                    <i class="fas fa-arrow-left mr-1"></i>Volver al panel
+                </a>
+                {% else %}
+                <a href="/cliente/perfil" class="text-blue-400 hover:text-blue-300 transition">
+                    <i class="fas fa-arrow-left mr-1"></i>Volver al perfil
+                </a>
+                {% endif %}
+            </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
